@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multilingual Speech-to-Text Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <div class="card">
+    <h1>Real-Time Multilingual Speech to Text</h1>
+    <p class="status" id="statusText">Click "Start Speaking" and speak in Hindi, English, or Hinglish.</p>
+
+    <div class="controls">
+      <select id="langSelect">
+        <option value="hi-IN">Hindi + English (Hinglish - hi-IN)</option>
+        <option value="en-IN">English India (en-IN)</option>
+        <option value="en-US">English US (en-US)</option>
+      </select>
+      <button class="primary" id="startBtn" onclick="startListening()">Start Speaking</button>
+      <button class="danger" id="stopBtn" onclick="stopListening()" disabled>Stop</button>
+      <button class="secondary" onclick="speakText()">Listen (TTS)</button>
+      <button class="success" onclick="saveTranscription()">Save to DB</button>
+    </div>
+
+    <textarea id="transcriptBox" placeholder="Your live speech will appear here in real-time..."></textarea>
+  </div>
+
+  <div class="card">
+    <h2>Transcription History (CRUD)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Transcription</th>
+          <th>Language</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="historyTable"></tbody>
+    </table>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
