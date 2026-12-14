@@ -24,4 +24,4 @@ A full-stack web application that transcribes spoken Hindi, English, and Hinglis
 ### │   ├── style.css        # Dashboard styling
 ### │   └── app.js           # Real-time speech recognition and CRUD fetch logic
 ### └── templates/
-    ### └── index.html       # Main web interface
+### |   └── index.html       # Main web interface
